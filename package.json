@@ -1,0 +1,27 @@
+{
+  "name": "subbiah-interiors-monorepo",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Subbiah Interiors — Full-Stack Monorepo (React + Vite + TypeScript & Java 21 + Spring Boot)",
+  "workspaces": [
+    "frontend",
+    "packages/*"
+  ],
+  "scripts": {
+    "dev": "concurrently -n backend,frontend -c blue,green \"npm run dev:backend\" \"npm run dev:frontend\"",
+    "dev:frontend": "npm --workspace=frontend run dev",
+    "build:frontend": "npm --workspace=frontend run build",
+    "lint:frontend": "npm --workspace=frontend run lint",
+    "typecheck:frontend": "npm --workspace=frontend run typecheck",
+    "test:frontend": "npm --workspace=frontend run test",
+    "test:e2e": "npx playwright test --config=tests/playwright.config.ts",
+    "dev:backend": "cd backend && mvnw spring-boot:run -Dspring-boot.run.profiles=dev",
+    "build:backend": "cd backend && mvnw clean package -DskipTests",
+    "test:backend": "cd backend && mvnw test",
+    "docker:up": "docker compose -f infrastructure/docker/docker-compose.yml up -d",
+    "docker:down": "docker compose -f infrastructure/docker/docker-compose.yml down"
+  },
+  "devDependencies": {
+    "concurrently": "^10.1.0"
+  }
+}

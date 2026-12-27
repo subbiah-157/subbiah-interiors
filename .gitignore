@@ -1,0 +1,33 @@
+# Dependencies
+node_modules/
+**/node_modules/
+
+# Build outputs
+frontend/dist/
+packages/*/dist/
+backend/target/
+backend/.mvn/wrapper/maven-wrapper.jar
+
+# Environment files
+.env
+.env.local
+.env.*.local
+backend/.env
+frontend/.env
+
+# IDE & OS
+.idea/
+.vscode/
+*.iml
+.DS_Store
+Thumbs.db
+
+# Logs & Test artifacts
+*.log
+playwright-report/
+test-results/
+coverage/
+frontend/coverage/
+
+# Source ZIP (keep out of git if large, or ignore temp)
+*.zip

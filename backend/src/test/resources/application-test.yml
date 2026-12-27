@@ -1,0 +1,16 @@
+spring:
+  data:
+    mongodb:
+      uri: ${MONGODB_TEST_URI:mongodb://localhost:27017/subbiah_interiors_test}
+      database: subbiah_interiors_test
+      auto-index-creation: true
+  autoconfigure:
+    exclude:
+      - org.springframework.boot.autoconfigure.data.redis.RedisAutoConfiguration
+      - org.springframework.boot.autoconfigure.data.redis.RedisRepositoriesAutoConfiguration
+
+app:
+  admin:
+    initial-email: testadmin@subbiahinteriors.example
+    initial-password: TestPassword!2026
+    initial-name: Test Admin
