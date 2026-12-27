@@ -1,4 +1,9 @@
+server:
+  shutdown: graceful
+
 spring:
+  lifecycle:
+    timeout-per-shutdown-phase: 20s
   data:
     mongodb:
       uri: ${MONGODB_URI}
@@ -7,9 +12,18 @@ spring:
       url: ${REDIS_URL:}
 
 management:
+  endpoint:
+    health:
+      show-details: when_authorized
   health:
     redis:
       enabled: ${REDIS_HEALTH_ENABLED:false}
+
+logging:
+  level:
+    root: INFO
+    com.subbiah.interiors: INFO
+    org.springframework.security: WARN
 
 springdoc:
   api-docs:
