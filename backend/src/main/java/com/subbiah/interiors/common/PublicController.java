@@ -17,6 +17,7 @@ import com.subbiah.interiors.testimonials.TestimonialRepository;
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.validation.Valid;
 import java.util.List;
+import java.util.Map;
 import org.springframework.http.HttpStatus;
 import org.springframework.web.bind.annotation.*;
 
@@ -45,6 +46,15 @@ public class PublicController {
         this.testimonialRepository = testimonialRepository;
         this.contentRepository = contentRepository;
         this.settingRepository = settingRepository;
+    }
+
+    @GetMapping("/health")
+    public Map<String, String> health() {
+        return Map.of(
+            "status", "UP",
+            "service", "subbiah-interiors-api",
+            "message", "Subbiah Interiors backend is running"
+        );
     }
 
     @GetMapping("/services")
