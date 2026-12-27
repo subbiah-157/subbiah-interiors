@@ -4,12 +4,14 @@ server:
 spring:
   lifecycle:
     timeout-per-shutdown-phase: 20s
+  autoconfigure:
+    exclude:
+      - org.springframework.boot.autoconfigure.data.redis.RedisAutoConfiguration
+      - org.springframework.boot.autoconfigure.data.redis.RedisRepositoriesAutoConfiguration
   data:
     mongodb:
       uri: ${MONGODB_URI}
       database: ${MONGODB_DATABASE:subbiah_interiors}
-    redis:
-      url: ${REDIS_URL:}
 
 management:
   endpoint:
